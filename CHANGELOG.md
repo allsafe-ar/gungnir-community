@@ -3,6 +3,11 @@
 All notable changes to Gungnir Community are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/); versioning follows [SemVer](https://semver.org/).
 
+## [1.5.3] - 2026-12-07
+
+### Fixed
+- **The CVSS 3.1 editor computed the wrong score.** It was missing the 8.22 exploitability factor required by the specification, so 2496 of the 2592 possible vectors scored too low (a critical 9.8 was saved as 6.4). It now follows the FIRST specification, including its Roundup function, and is covered by tests against reference scores. Findings already saved keep their score; opening and saving them recalculates it.
+
 ## [1.5.2] - 2026-11-19
 
 ### Fixed
