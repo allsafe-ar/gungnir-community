@@ -42,12 +42,21 @@ export function calcCvss31(v: CvssVector): number {
 
   if (ISS <= 0) return 0
 
-  const ExSS = AV * AC * PR * UI
+  // Faltaba el 8,22 de la especificación y el puntaje salía bajo en 2496 de los 2592 vectores (un 9,8 daba 6,4).
+  // Redondeo con el Roundup de la especificación (FIRST, CVSS v3.1, Apéndice A): Math.ceil sobre punto flotante
+  // sube de más (4,0000001 da 4,1).
+  const ExSS = 8.22 * AV * AC * PR * UI
   const raw = v.S === 'U'
     ? Math.min(ISS + ExSS, 10)
     : Math.min(1.08 * (ISS + ExSS), 10)
 
-  return Math.ceil(raw * 10) / 10
+  return roundup31(raw)
+}
+
+/** Roundup de CVSS v3.1: el menor número con un decimal que es mayor o igual al de entrada. */
+export function roundup31(x: number): number {
+  const i = Math.round(x * 100000)
+  return i % 10000 === 0 ? i / 100000 : (Math.floor(i / 10000) + 1) / 10
 }
 
 function scoreToSeverity(score: number): { label: string; color: string; bg: string } {
