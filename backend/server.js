@@ -980,6 +980,10 @@ async function initDB() {
     await vulnerabilidades.crearTablasCompletas({ qRows, qRun });
   } catch (e) { console.error("[GUNGNIR] Inventario y vulnerabilidades: no se pudieron crear las tablas:", e.message); }
 
+  // Tablas del asistente (sesiones, mensajes, acciones de IA).
+  try { await asistente.prepararEsquema(); }
+  catch (e) { console.error("[GUNGNIR] Asistente: no se pudieron crear las tablas:", e.message); }
+
   console.log("[GUNGNIR] DB inicializada correctamente.");
 }
 
@@ -2646,6 +2650,12 @@ inventarioCommunity.montar(app, { auth, auditLog, qRow, qRows, qRun, alFusionar:
 // cierre y reapertura), con prioridad por EPSS y KEV (descarga diaria) y plazos por severidad. Vive en
 // vulnerabilidades.js. Los conectores programados y la API para CI/CD son de Gungnir Pro.
 const vulnerabilidadesApi = vulnerabilidades.montar(app, { auth, auditLog, qRow, qRows, qRun, transaccion });
+
+// Asistente de IA (Forseti). Edición Community: SOLO IA LOCAL (Ollama o un servidor compatible de la red); sin clave
+// en el .env el botón no aparece, y un proveedor que mandaría los datos afuera queda rechazado. Actúa con la sesión
+// de quien lo usa y nunca administra. Módulo común de utiles/asistente; lo propio de Community en
+// asistente-gungnir-community.js.
+const asistente = require("./asistente-gungnir-community").montar(app, { PORT, auth: auth(), qRow, qRows, qRun, auditLog });
 
 // ── API KEYS ──────────────────────────────────────────────────────────────────
 const crypto = require("crypto");

@@ -9,6 +9,8 @@ import { SkipToMain } from '@/components/skip-to-main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Separator } from '@/components/ui/separator'
+import { BotonAsistente, ProveedorAsistente } from '@/components/asistente/panel-asistente'
+import { configAsistenteGungnirCommunity } from '@/components/asistente-gungnir-community'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
@@ -17,6 +19,7 @@ type AuthenticatedLayoutProps = {
 export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
   const defaultOpen = getCookie('sidebar_state') !== 'false'
   return (
+    <ProveedorAsistente cfg={configAsistenteGungnirCommunity}>
     <SearchProvider>
       <LayoutProvider>
         <SidebarProvider defaultOpen={defaultOpen}>
@@ -34,6 +37,7 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
               <SidebarTrigger variant='outline' className='shrink-0' />
               <Separator orientation='vertical' className='h-5' />
               <div className='flex-1' />
+              <BotonAsistente />
               <ThemeSwitch />
               <ProfileDropdown />
             </header>
@@ -46,5 +50,6 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
         </SidebarProvider>
       </LayoutProvider>
     </SearchProvider>
+    </ProveedorAsistente>
   )
 }

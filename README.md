@@ -64,9 +64,10 @@ Gungnir Community includes everything a pentest team needs to run professional e
 - **Notes** - personal markdown notes with tag system, pin support and note sharing between users
 - **Research Papers** - structured vulnerability research editor (Black Hat / academic / technical templates) with direct Exploit-DB integration - search, preview and save papers to your local library
 - **Auth** - JWT (12h), TOTP 2FA (RFC 6238), account lockout, role-based access
+- **AI assistant (Forseti)** - opens from any screen, knows where you are and does the engagement work: looks up and works engagements, findings and vulnerabilities with the permissions of whoever uses it; every change waits for approval and goes to the audit log, and it never does administration. **Local AI only** (Ollama or a compatible server on your network), so no engagement data leaves your infrastructure. Minimum `qwen2.5:7b`, recommended `qwen2.5:14b`
 - **Internationalization** - Spanish (default) and English, switchable per user
 
-> Looking for **Team Engagements** (multi-user collaboration per engagement with restricted-by-default visibility, phase assignment, activity feed and **real-time presence/sync over WebSocket**), **live Nessus/OpenVAS scanner feeds**, **AllSafe CRM sync**, the **executive Operations dashboard**, **saved & shareable writeups**, or **multi-tenant SaaS hosting with per-client licensing**? Those features are available in [Gungnir Pro](https://www.allsafe.com.ar).
+> Looking for **Team Engagements** (multi-user collaboration per engagement with restricted-by-default visibility, phase assignment, activity feed and **real-time presence/sync over WebSocket**), **live Nessus/OpenVAS scanner feeds**, **AllSafe CRM sync**, the **executive Operations dashboard**, **saved & shareable writeups**, **paid AI providers** for the assistant with multi-key and per-organization config (Community runs the assistant on **local AI only**), or **multi-tenant SaaS hosting with per-client licensing**? Those features are available in [Gungnir Pro](https://www.allsafe.com.ar).
 
 ---
 
@@ -122,6 +123,8 @@ Gungnir Community includes everything a pentest team needs to run professional e
 | **Recurring-findings KB** per client | ❌ | ✅ |
 | **Multi-tenant / SaaS hosting** (isolated per-client instances, staff drill-down) | ❌ | ✅ |
 | **Licensing** (serial, plan, user limit, expiry, read-only on expiry) | ❌ | ✅ |
+| **AI assistant (Forseti)** - does the engagement work with your permissions, every change waits for approval, audited | ✅ *(local AI only)* | ✅ |
+| AI assistant: **paid providers** (Anthropic, OpenAI, DeepSeek, Grok, Gemini), multi-key & **per-organization** config | ❌ | ✅ |
 
 > **Upgrade path**: Pro's database schema is a **superset** of Community's, so your data ports over cleanly. Self-hosting Pro applies additive schema migrations automatically on first start. Moving to AllSafe's hosted SaaS imports your data and assigns it to your organization (tenant). Either way you keep all your data.
 
@@ -212,6 +215,13 @@ Gungnir Community includes everything a pentest team needs to run professional e
 - **Writeups** - vulnerability writeup management
 - **Techniques browser** - searchable MITRE-style technique reference
 - **Notes** - personal markdown notes with tag system, pin support, and read-only formatted viewer; optionally linked to a specific engagement; shareable with other users
+
+### AI assistant (Forseti)
+- **Works inside the system** - opens from any screen, knows where the person is and does the work: looks up and works engagements, findings, the vulnerability inventory and the command arsenal
+- **With the permissions of whoever uses it** - every tool is the system's own API called with the person's session: it can do what that role (admin / pentester) can and nothing more, and never administration (users, roles, settings, credentials, audit)
+- **Nothing changes without approval** - every write stays proposed until the person approves it, and what was done goes to the audit log
+- **Local AI only** - runs on Ollama or an OpenAI-compatible server on your own network; a provider that would send data off your machine is refused. For data-privacy reasons no engagement data leaves your infrastructure. Set it in `.env` (`ASISTENTE_PROVEEDOR=ollama`). Recommended models: minimum `qwen2.5:7b` (~5 GB, 8 GB GPU), recommended `qwen2.5:14b` (~9 GB) for better multi-step reasoning
+- Paid providers (Anthropic, OpenAI, DeepSeek, Grok, Gemini), loading several keys at once and per-organization configuration are **Pro** only
 
 ### Engagement Export/Import
 - **Export ZIP** - export any engagement as a portable ZIP from the engagement sidebar; full fidelity: findings (CVSS, MITRE, CWE, original status), operation logs (timestamps preserved), scope with ports/OS/pwned, techniques, phase metadata and notes; filename uses engagement title
